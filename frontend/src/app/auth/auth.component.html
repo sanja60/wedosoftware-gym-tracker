@@ -1,0 +1,33 @@
+<main class="page">
+  <section class="panel" style="max-width:480px;margin:0 auto">
+    <h1>{{ mode === 'login' ? 'Login' : 'Registracija' }}</h1>
+
+    <div class="toolbar" style="justify-content:flex-start;margin-bottom:16px">
+      <button class="secondary" type="button" (click)="setMode('login')">Login</button>
+<button class="secondary" type="button" (click)="setMode('register')">Registracija</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <label>
+          Email
+          <input type="email" formControlName="email" />
+        </label>
+
+        <label>
+          Password
+          <input type="password" formControlName="password" />
+        </label>
+      </div>
+
+      <button style="margin-top:16px" type="submit" [disabled]="submitting">
+  {{ submitting ? 'Sačekajte...' : (mode === 'login' ? 'Uloguj se' : 'Registruj se') }}
+</button>
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+    </form>
+  </section>
+</main>
+

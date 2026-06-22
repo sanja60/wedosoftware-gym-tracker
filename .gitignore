@@ -1,0 +1,10 @@
+﻿frontend/node_modules/
+frontend/dist/
+frontend/.angular/cache/
+backend/GymTracker.Api/bin/
+backend/GymTracker.Api/obj/
+backend/GymTracker.Api/gymtracker.db
+backend/GymTracker.Api/gymtracker.db-shm
+backend/GymTracker.Api/gymtracker.db-wal
+.vs/
+.vscode/

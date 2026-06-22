@@ -1,0 +1,12 @@
+<header class="panel toolbar" style="border-radius:0;margin:0">
+  <strong>Gym Tracker</strong>
+  <nav class="toolbar">
+    <a routerLink="/workouts">Treninzi</a>
+    @if (auth.isLoggedIn()) {
+      <button class="secondary" type="button" (click)="logout()">Logout</button>
+    }
+  </nav>
+</header>
+
+<router-outlet />
+

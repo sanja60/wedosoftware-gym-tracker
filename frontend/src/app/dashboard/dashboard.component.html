@@ -1,0 +1,165 @@
+<main class="page">
+  <section class="panel">
+    <h1>Dodaj trening</h1>
+
+    <form [formGroup]="form" (ngSubmit)="saveWorkout()">
+      <div class="grid">
+        <label>
+          Tip vežbe
+          <select formControlName="exerciseType">
+            <option>Kardio</option>
+            <option>Trening snage</option>
+            <option>Fleksibilnost</option>
+          </select>
+        </label>
+
+        <label>
+          Datum i vreme
+          <input type="datetime-local" formControlName="startedAt" />
+          @if (hasError('startedAt')) {
+            <small class="error">Datum i vreme su obavezni.</small>
+          }
+        </label>
+
+        <label>
+          Trajanje (min)
+          <input type="number" formControlName="durationMinutes" />
+          @if (hasError('durationMinutes')) {
+            <small class="error">Trajanje mora biti veće od 0.</small>
+          }
+        </label>
+
+        <label>
+          Kalorije
+          <input type="number" formControlName="caloriesBurned" />
+          @if (hasError('caloriesBurned')) {
+            <small class="error">Kalorije ne mogu biti negativne.</small>
+          }
+        </label>
+
+        <label>
+          Težina (1-10)
+          <input type="number" min="1" max="10" formControlName="difficulty" />
+          @if (hasError('difficulty')) {
+            <small class="error">Težina mora biti od 1 do 10.</small>
+          }
+        </label>
+
+        <label>
+          Umor (1-10)
+          <input type="number" min="1" max="10" formControlName="fatigue" />
+          @if (hasError('fatigue')) {
+            <small class="error">Umor mora biti od 1 do 10.</small>
+          }
+        </label>
+      </div>
+
+      <label style="margin-top:14px">
+        Beleške
+        <textarea formControlName="notes"></textarea>
+      </label>
+
+      <button style="margin-top:16px" type="submit" [disabled]="saving">
+        {{ saving ? 'Čuvanje...' : 'Sačuvaj trening' }}
+      </button>
+
+      @if (successMessage) {
+        <p style="color: green; margin-top: 12px">{{ successMessage }}</p>
+      }
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <h2>Napredak po nedeljama</h2>
+      <label style="max-width:220px">
+        Mesec
+        <input type="month" [formControl]="monthControl" (change)="loadProgress()" />
+      </label>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nedelja</th>
+          <th>Period</th>
+          <th>Broj treninga</th>
+          <th>Ukupno min</th>
+          <th>Prosečna težina</th>
+          <th>Prosečan umor</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (week of progress; track week.weekNumber) {
+          <tr>
+            <td>{{ week.weekNumber }}</td>
+            <td>{{ week.period }}</td>
+            <td>{{ week.workoutCount }}</td>
+            <td>{{ week.totalDurationMinutes }}</td>
+            <td>{{ week.averageDifficulty }}</td>
+            <td>{{ week.averageFatigue }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Moji treninzi</h2>
+
+    @if (workouts.length === 0) {
+  <p class="muted">Jos nema unetih treninga.</p>
+} @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Tip</th>
+            <th>Trajanje</th>
+            <th>Kalorije</th>
+            <th>Težina</th>
+            <th>Umor</th>
+            <th>Beleške</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (workout of workouts; track workout.id) {
+            <tr>
+              <td>{{ workout.startedAt | date:'short' }}</td>
+              <td>{{ workout.exerciseType }}</td>
+              <td>{{ workout.durationMinutes }} min</td>
+              <td>{{ workout.caloriesBurned }}</td>
+              <td>{{ workout.difficulty }}</td>
+              <td>{{ workout.fatigue }}</td>
+<td>{{ workout.notes || '-' }}</td>
+<td>
+  <button class="danger" type="button" (click)="askDeleteWorkout(workout.id)">
+  Obriši
+</button>
+</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>
+
+@if (workoutIdToDelete !== null) {
+  <div class="modal-backdrop">
+    <div class="modal">
+      <h3>Brisanje treninga</h3>
+      <p>Da li ste sigurni da želite da obrišete ovaj trening?</p>
+
+      <div class="toolbar" style="justify-content:flex-end">
+        <button class="secondary" type="button" (click)="cancelDelete()">Odustani</button>
+        <button class="danger" type="button" (click)="deleteWorkout()">Obriši</button>
+      </div>
+    </div>
+  </div>
+}
